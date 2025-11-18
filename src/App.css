@@ -1,0 +1,388 @@
+@font-face {
+    font-family: 'Inter';
+    src: url('./assets/fonts/Inter-Italic.ttf') format('truetype');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('./assets/fonts/Inter-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('./assets/fonts/Inter-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('./assets/fonts/Inter-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('./assets/fonts/Inter-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('./assets/fonts/Inter-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: normal;
+}
+
+/********************************
+****** webkit-scrollbar ********/
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: white;
+    border: 1px solid #8080802f;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #e6e6e6;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ccc;
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0%);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.marquee-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.marquee-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 200%;
+    animation: marquee 20s linear infinite;
+}
+
+.marquee-item {
+    flex: 0 0 auto;
+    margin-right: 2.5rem;
+}
+
+.marquee-content:hover {
+    animation-play-state: paused;
+}
+
+.swiper-pagination span {
+    background-color: wheat !important;
+    width: 16px !important;
+    height: 16px !important;
+}
+
+.skiptranslate.goog-te-gadget span {
+    display: none;
+}
+
+.skiptranslate .goog-te-gadget {
+    display: none;
+}
+
+.goog-te-combo {
+    width: 100%;
+    padding: 10px 5px;
+    border-radius: 5px;
+    background-color: white;
+}
+
+
+.menu li>ul {
+    transform: translateX(100%) scale(0);
+    transition-duration: .15s;
+}
+
+
+.menu li:hover>ul {
+    transform: translateX(101%) scale(1);
+}
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.shop-page-form input[type="checkbox"] {
+    width: 20px;
+    height: 16px;
+    accent-color: red;
+}
+
+/* delowar styles start */
+
+.newCatMenu{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    /* padding: 10px; */
+    width: 100%;
+    justify-content: space-around;
+    background: #333;
+    z-index: 99;
+}
+
+.newCatMenu .menu-main-item{
+    /* display: flex;
+    flex:1; */
+    padding:10px 10px;
+    /* justify-content: center; */
+    background-color: #333;
+    position: relative;
+    color: #fff;
+}
+
+.menu-item{
+    position: absolute;
+    top: 44px;
+    left: 0;
+    /* right: 100; */
+    min-width: 200px;
+    width: 100%;
+    /* visibility: hidden; */
+    color: #000;
+    opacity: 0;
+  transform: translateY(10px); /* start slightly below */
+  pointer-events: none;
+  transition: all 0.25s ease; /* smooth animation */
+}
+
+
+
+/* .menu-main-item:focus-within  a {
+    visibility: visible;
+}
+
+.menu-main-item:hover  a {
+    visibility: visible;
+} */
+
+.menu-main-item:focus-within  .menu-item-link{
+    visibility: visible;
+}
+
+.menu-main-item:hover  .menu-item-link {
+    visibility: visible;
+}
+
+.menu-item-link {
+    display: block;
+    background-color: #f5f5f5;
+    padding: 10px 20px;
+    transition: background 0.2s;
+  }
+  
+  .menu-item-link:hover {
+    background-color: #eaeaea;
+  }
+
+.subcat-section{
+    position: relative;
+}
+
+.grand-children-wrapper{
+    position: absolute;
+    top: 0;
+    left: 100%;
+    /* right: 100; */
+    min-width: 200px;
+    width: 100%;
+    color: #000;
+    padding: 0;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.25s ease;
+    color: #000;
+}
+
+.subcat-section:hover > .grand-children-wrapper {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+.grand-menu-item-link{
+    display: block;
+    background-color: #f5f5f5;
+    padding:10px 20px;
+}
+
+/* .subcat-section .grand-children-wrapper{
+    visibility: hidden !important;
+}
+
+.subcat-section:hover > .grand-children-wrapper{
+    visibility: visible !important;
+} */
+
+/* When hovered */
+.menu-main-item:hover .menu-item,
+.menu-main-item:focus-within .menu-item {
+  opacity: 1;
+  transform: translateY(0); /* slide up into place */
+  pointer-events: auto;
+}
+
+.shadow{
+    /* box-shadow: 0px 10px 15px -3px rgba(0,0,0,0.2); */
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    /* overflow: visible !important; */
+}
+
+.leading-brand{
+    background-image: url("./../public/images/delowar/brandbg.png");
+    background-repeat: repeat;
+    padding: 30px;
+}
+
+.news-item{
+    position: relative;
+    overflow: hidden;
+    padding:20px;
+    border-radius:15px;
+    background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQW94TDo21Vo9ekJaGHZzVE68X_RO6_TPK23w&s");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+}
+
+.news-letter{
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #0e0e0e;
+    margin: 30px 0px;
+    border-radius: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+
+.hover-zoom{
+    transition: transform .2s; /* Animation */
+    cursor: pointer;
+}
+
+.hover-zoom:hover {
+    transform: scale(1.1); /* (150% zoom - Note: if the zoom is too large, it will go outside of the viewport) */
+}
+
+
+@media screen and (max-width: 1300px) {
+    .newCatMenu .menu-main-item{
+        padding: 10px 5px;
+        font-size: 12px;
+    }
+}
+
+
+@media screen and (max-width: 1100px) {
+    .newCatMenu .menu-main-item{
+        padding: 10px 5px;
+        font-size: 10px;
+    }
+}
+
+
+@media screen and (max-width: 992px) {
+    .newCatMenu .menu-main-item{
+        font-size: 10px;
+    }
+
+    .newCatMenu{
+        flex-wrap: wrap;
+    }
+}
+
+.sliderLeftBanner{
+    display:flex;
+    height: 100%;
+    width:100%;
+    object-fit:contain;
+    flex:1;
+    background-color:#000;
+}
+
+.DetailsButton{
+    display: inline-block;
+    border-radius: 5px;
+    border:1px solid red;
+    cursor: pointer;
+    padding: 5px 20px;
+    color: red;
+    font-size: 12px;
+}
+
+
+.product-description * {
+    all: unset;
+    /* You can specify exceptions if needed */
+}
+
+.Dropdown-root .Dropdown-control{
+    /* border-radius: 20px; */
+    min-width: 200px;
+}
+
+.ReactModal__Overlay.ReactModal__Overlay--after-open{
+    z-index: 9999 !important;
+}
+
+.footer-content a:hover {
+    color: #ff0000;
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="310" height="546" viewBox="0 0 310 546">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_399" data-name="Rectangle 399" width="310" height="546" transform="translate(334 117)" fill="#fff" stroke="#707070" stroke-width="1"/>
+    </clipPath>
+  </defs>
+  <g id="Mask_Group_18" data-name="Mask Group 18" transform="translate(-334 -117)" clip-path="url(#clip-path)">
+    <text id="e" transform="translate(473.742 498.255) rotate(-56)" fill="red" font-size="657" font-family="SegoeUI-Bold, Segoe UI" font-weight="700" opacity="0.175"><tspan x="0" y="0">e</tspan></text>
+  </g>
+</svg>
