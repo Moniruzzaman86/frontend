@@ -22,7 +22,7 @@ const retrieveWarrantys = async () => {
 
 const fetchProducts = async (type, randomCategorieORBrand, brandsQuery, minPrice, maxPrice, selectSort, region, warranty, page) => {
 
-    const brandsQuerySlug = brandsQuery ? `&${brandsQuerySlug}` : "";
+    const brandsQuerySlug = brandsQuery ? `&${brandsQuery}` : "";
     const sortQuery = selectSort === "low-to-high" ? "&sort=price_low_to_high"
         : selectSort === "high-to-low" ? "&sort=price_high_to_low"
             : "&sort=latest";

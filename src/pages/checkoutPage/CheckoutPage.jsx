@@ -104,6 +104,7 @@ export default function CheckoutPage() {
             }
         })
 
+        payload.shipping_area = shippingArea
         payload.payment_method = 'cash'
         payload.country = 'cash'
         payload.mobile = payload.phone

@@ -158,6 +158,9 @@ export default function RegisterPage() {
                                     <form onSubmit={handleOTPSubmit(submitOTP)}>
                                         <div className='flex flex-col flex-wrap w-full pb-5'>
                                             <OTPFields register={otpRegister} errors={otpErrors} getPhoneNumberValue={getPhoneNumberValue} />
+                                            {import.meta.env.VITE_DEMO === 'true' && (
+                                                <p className='mt-3 text-sm'>Portfolio demo: no SMS is sent. Use the code <b>123456</b>.</p>
+                                            )}
                                         </div>
 
                                         <button

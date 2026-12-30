@@ -51,10 +51,10 @@ export default function ProductCard({ product }) {
         {!product?.is_pre_order && (
           <div className="flex items-center space-x-2">
             <span className="text-base sm:text-lg font-bold text-[#ff0000]">
-              ৳ {product?.product_price}
+              ৳ {product?.final_price}
             </span>
             <span className="text-xs sm:text-sm text-gray-500 line-through">
-              ৳ {product?.final_price}
+              ৳ {product?.product_price}
             </span>
           </div>
         )}

@@ -30,6 +30,12 @@ export default function Login() {
                             </div>
 
                             <div className='flex flex-col flex-wrap w-full px-10 py-10 bg-gray-300'>
+                                {import.meta.env.VITE_DEMO === 'true' && (
+                                    <p className='mb-4 text-sm'>
+                                        Portfolio demo: sign in with <b>demo@example.com</b> and <b>demo12345</b>. The first
+                                        sign-in can take a minute.
+                                    </p>
+                                )}
                                 {loginType === 'initial' && (
                                     <div className='flex flex-col flex-wrap'>
                                         <LoginForm setLoginType={setLoginType} email={email} setEmail={setEmail} />

@@ -26,9 +26,9 @@ const responsive = {
 
 
 const carouselItems = [
-  { id: 1, img: "https://dkn54n3f2em71.cloudfront.net/banner/1717938037956718958.jpeg", title: "Slide 1" },
-  { id: 2, img: "https://dkn54n3f2em71.cloudfront.net/banner/1717938037956718958.jpeg", title: "Slide 2" },
-  { id: 3, img: "https://dkn54n3f2em71.cloudfront.net/banner/1717938037956718958.jpeg", title: "Slide 3" },
+  { id: 1, img: "/images/backend/featureBanner.png", title: "Slide 1" },
+  { id: 2, img: "/images/backend/featureBanner.png", title: "Slide 2" },
+  { id: 3, img: "/images/backend/featureBanner.png", title: "Slide 3" },
 ];
 
 
