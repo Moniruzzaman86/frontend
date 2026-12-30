@@ -3,7 +3,7 @@ import { API_URL } from './../api/Api';
 
 const axo = axios.create({
     baseURL: API_URL,
-    timeout: 5000,
+    timeout: 70000, // free hosting can take about a minute to wake up
 });
 
 axo.interceptors.response.use(
