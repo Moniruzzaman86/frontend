@@ -13,9 +13,17 @@ export default {
         extend: {
             fontFamily: {
                 inter: ['Inter', 'sans-serif'],
+                sans: ['"Anek Bangla Variable"', 'Inter', 'sans-serif'],
             },
             colors: {
                 danger: 'red',
+                ink: '#0b0b0d',
+                slate: { DEFAULT: '#62636b' },
+                mist: '#f4f4f6',
+                line: '#e4e4e8',
+                signal: '#e3121b',
+                garnet: '#4a070d',
+                stock: '#0b7a3b',
             },
         },
     },

@@ -1,3 +1,70 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+    .wrap {
+        @apply mx-auto w-full max-w-[1376px] px-4 lg:px-6;
+    }
+
+    /* Anek is set wide for headings, normal width for everything else */
+    .display {
+        font-stretch: 116%;
+        letter-spacing: -0.015em;
+        @apply font-bold leading-[1.05];
+    }
+
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-full px-6 pb-2.5 pt-3 text-base font-semibold leading-6 transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .btn-red {
+        @apply btn bg-signal text-white hover:bg-[#bb0b13];
+    }
+
+    .btn-dark {
+        @apply btn bg-ink text-white hover:bg-black/75;
+    }
+
+    .btn-line {
+        @apply btn border border-ink/20 bg-white text-ink hover:border-ink;
+    }
+
+    .chip {
+        @apply shrink-0 rounded-full border border-line bg-white px-4 pb-1.5 pt-2 text-[15px] font-medium leading-5 text-ink transition-colors hover:border-ink;
+    }
+
+    .chip-on {
+        @apply border-ink bg-ink text-white;
+    }
+
+    /* product photos have a white background: this blends it into the tile */
+    .photo {
+        @apply h-full w-full object-contain mix-blend-multiply;
+    }
+
+    .rail {
+        @apply flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth;
+        scrollbar-width: none;
+    }
+
+    .rail::-webkit-scrollbar {
+        display: none;
+    }
+
+    .shop :is(a, button, input, select, summary):focus-visible {
+        outline: 3px solid #e3121b;
+        outline-offset: 2px;
+    }
+
+    .shop .on-dark :is(a, button, input, summary):focus-visible,
+    .shop .on-dark:is(a, button):focus-visible {
+        outline-color: #fff;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rail {
+        scroll-behavior: auto;
+    }
+}

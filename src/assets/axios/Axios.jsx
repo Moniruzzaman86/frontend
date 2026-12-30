@@ -7,12 +7,35 @@ import { API_URL } from './../api/Api';
 const callApi = axios.getAdapter(axios.defaults.adapter);
 let savedCopy;
 
+// Search and filters on the saved copy, with the same rules as the API's filter-products
+const filterSaved = (products = [], path) => {
+    const query = new URLSearchParams(path.split('?')[1]);
+    const within = (name, id) => !query.get(name) || query.get(name).split(',').includes(String(id));
+    const search = (query.get('search') || '').toLowerCase();
+    const min = Number(query.get('min_price'));
+    const max = Number(query.get('max_price'));
+    const found = products.filter((p) =>
+        p.product_name.toLowerCase().includes(search) &&
+        within('cat_ids', p.category_id) && within('subcat_ids', p.sub_category_id) &&
+        within('brand_ids', p.brand_id) && within('warranty_ids', p.warranty_id) &&
+        (!(min && max) || (p.final_price >= min && p.final_price <= max)) &&
+        (!query.get('in_stock') || p.stock > 0));
+    const order = {
+        price_low_to_high: (a, b) => a.final_price - b.final_price,
+        price_high_to_low: (a, b) => b.final_price - a.final_price,
+    }[query.get('sort')] || ((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    const page = Number(query.get('page')) || 1;
+    return { data: found.sort(order).slice((page - 1) * 24, page * 24), total: found.length, current_page: page, last_page: Math.max(1, Math.ceil(found.length / 24)) };
+};
+
 const fromSavedCopy = async (config) => {
     if ((config.method || 'get') !== 'get' || config.headers?.Authorization || !API_URL) return null;
     const url = config.url.startsWith('http') ? config.url : API_URL + config.url.replace(/^\//, '');
     if (!url.startsWith(API_URL)) return null;
     savedCopy ??= fetch('/demo/api.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-    const data = (await savedCopy)[url.slice(API_URL.length)];
+    const path = url.slice(API_URL.length);
+    const copy = await savedCopy;
+    const data = copy[path] ?? (path.startsWith('filter-products?') ? filterSaved(copy.products, path) : undefined);
     return data === undefined ? null : { data, status: 200, statusText: 'OK', headers: {}, config };
 };
 
