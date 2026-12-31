@@ -1,5 +1,5 @@
 import DOMPurify from "dompurify";
-import { Check, ChevronRight, Heart, Minus, Plus, ShieldCheck, ShoppingBag, Star, Truck, X } from "lucide-react";
+import { Check, ChevronRight, Heart, Minus, Plus, ShieldCheck, ShoppingBag, Star, Truck, X, ZoomIn } from "lucide-react";
 import moment from "moment";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -12,6 +12,7 @@ import { useShopData } from "../../components/shop/useShopData";
 import { useWishlist } from "../../components/shop/useWishlist";
 import { useAuthContext } from "../../context/AuthContext";
 import { useCart } from "../../context/CartContext";
+import { PhotoViewer, ZoomPhoto } from "./PhotoZoom";
 
 // Colour names that a browser does not know
 const SWATCHES = { "blue titanium": "#3d4354", "natural titanium": "#a49c90", starlight: "#f3ece2", blue: "#a5b8cf" };
@@ -301,8 +302,11 @@ function Product({ product, related, reload }) {
 
             <section className="wrap mt-5 grid gap-8 lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)] lg:gap-12">
                 <div className="lg:sticky lg:top-[170px] lg:self-start">
-                    <div className="relative mx-auto aspect-square w-full overflow-hidden rounded-[24px] bg-mist p-6 md:p-10 lg:rounded-[32px]">
-                        <img src={photo(image)} alt={product.product_name} className="photo" />
+                    <div className="relative mx-auto aspect-square w-full overflow-hidden rounded-[24px] bg-mist lg:rounded-[32px]">
+                        <ZoomPhoto image={image} alt={product.product_name} onOpen={() => setDialog("photos")} />
+                        <span aria-hidden="true" className="pointer-events-none absolute bottom-4 right-4 flex h-12 w-12 items-center justify-center rounded-full bg-white">
+                            <ZoomIn size={20} />
+                        </span>
                         <button type="button" aria-label="Save to wishlist" onClick={() => addToWishlist(product)} className="absolute right-4 top-4 flex h-12 w-12 items-center justify-center rounded-full bg-white transition-colors hover:text-signal">
                             <Heart size={21} />
                         </button>
@@ -573,6 +577,7 @@ function Product({ product, related, reload }) {
                 </div>
             )}
 
+            {dialog === "photos" && <PhotoViewer images={images} image={image} onPick={setImage} alt={product.product_name} onClose={() => setDialog(null)} />}
             {dialog === "emi" && <EmiDialog price={price} onClose={() => setDialog(null)} />}
             {dialog === "review" && <ReviewDialog product={product} onClose={() => setDialog(null)} onSaved={reload} />}
         </div>
