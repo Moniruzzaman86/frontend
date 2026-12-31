@@ -11,9 +11,10 @@ def get(path):
             return snap[path]
     except urllib.error.HTTPError as e:
         print('skipped', e.code, path)
-for p in ['settings', 'banners', 'flashsale', 'preorder', 'products', 'regions', 'warranties', 'bankemis', 'section/one', 'section/two']: get(p)
+for p in ['settings', 'banners', 'flashsale', 'preorder', 'products', 'regions', 'warranties', 'slider', 'section/one', 'section/two']: get(p)
 cats, subs, brands = get('category-tree'), get('subcategories'), get('brands')
 get('categories')
+for b in get('bankemis') or []: get(f"bankemi/{b['id']}")
 rows = lambda d: d if isinstance(d, list) else d['data']
 get('filter-products?page=1')
 get('product/brand/0/limit/100')

@@ -256,7 +256,7 @@ export default function CheckoutPage() {
                                 </div>
                             </div>
                         </div>
-                        <div className="float-left w-full lg:mt-0 lg:w-[30%] lg:ml-[44px] bg-[#F7F7F7] border-b border-black/20">
+                        <div className="float-left w-full lg:mt-0 lg:w-[30%] lg:ml-[3%] bg-[#F7F7F7] border-b border-black/20">
                             <div className="flex flex-col flex-wrap w-full py-5 px-5 bg-[#F7F7F7] border-b-2 border-gray-300">
                                 <span className="text-xl font-bold">Price Details</span>
                             </div>

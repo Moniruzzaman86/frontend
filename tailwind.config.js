@@ -12,10 +12,19 @@ export default {
         },
         extend: {
             fontFamily: {
-                inter: ['Inter', 'sans-serif'],
+                inter: ['"Inter Variable"', '"Anek Bangla Variable"', 'sans-serif'],
+                sans: ['"Inter Variable"', '"Anek Bangla Variable"', 'sans-serif'],
             },
             colors: {
                 danger: 'red',
+                ink: '#0b0b0d',
+                navy: '#0c1a36',
+                slate: { DEFAULT: '#62636b' },
+                mist: '#f4f4f6',
+                line: '#e4e4e8',
+                signal: '#e3121b',
+                garnet: '#4a070d',
+                stock: '#0b7a3b',
             },
         },
     },

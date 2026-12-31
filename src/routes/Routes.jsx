@@ -14,8 +14,7 @@ const PrivateRoute = ({element, ...rest}) => {
 
 const LazyLoaderHomePage = LazyLoader(lazy(() => import('../pages/homePage/HomePage')))
 const LazyLoaderCategoriePage = LazyLoader(lazy(() => import('../pages/categoriePage/CategoriePage')))
-// const LazyLoaderSingleProductPage = LazyLoader(lazy(() => import('../pages/singleProductPage/SingleProductPage')))
-const LazyLoaderSingleProductPage = LazyLoader(lazy(() => import('../pages/delowar/SingleProductPage')))
+const LazyLoaderSingleProductPage = LazyLoader(lazy(() => import('../pages/product/ProductPage')))
 const LazyLoaderCartPage = LazyLoader(lazy(() => import('../pages/cartPage/CartPage')))
 const LazyLoaderCheckoutPage = LazyLoader(lazy(() => import("../pages/checkoutPage/CheckoutPage")))
 const LazyLoaderTrackOrderPage = LazyLoader(lazy(() => import("../pages/checkoutPage/TrackOrder")))
@@ -33,6 +32,7 @@ const LazyLoaderNotFoundPage = LazyLoader(lazy(() => import('../pages/notFoundPa
 const LazyLoaderCategoryScreen = LazyLoader(lazy(() => import('../pages/delowar/CategoryScreen')))
 const LazyLoaderPreRegistrationScreen = LazyLoader(lazy(() => import('../pages/delowar/PreRegistration')))
 const LazyLoaderRetailerRequestScreen = LazyLoader(lazy(() => import('../pages/delowar/RetailerRequest')))
+const LazyInfoPage = LazyLoader(lazy(() => import('../pages/info/InfoPage')))
 const HomePagenew = LazyLoader(lazy(() => import('../pages/homePage/HomePagenew')))
 
 export const Routes = createBrowserRouter([
@@ -55,6 +55,10 @@ export const Routes = createBrowserRouter([
             {
                 path: '/product/:productName',
                 element: <LazyLoaderSingleProductPage />,
+            },
+            {
+                path: '/info/:page',
+                element: <LazyInfoPage />,
             },
             {
                 path: '/cart',

@@ -1,3 +1,90 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+    .wrap {
+        @apply mx-auto w-full max-w-[1376px] px-4 lg:px-6;
+    }
+
+    .display {
+        letter-spacing: -0.02em;
+        @apply font-semibold leading-[1.12];
+    }
+
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 min-[560px]:px-6 py-[11px] text-base font-semibold leading-6 transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .btn-red {
+        @apply btn bg-signal text-white hover:bg-[#bb0b13];
+    }
+
+    .btn-dark {
+        @apply btn bg-ink text-white hover:bg-black/75;
+    }
+
+    .btn-line {
+        @apply btn border border-ink/20 bg-white text-ink hover:border-ink;
+    }
+
+    .chip {
+        @apply shrink-0 rounded-full border border-line bg-white px-4 py-[7px] text-sm font-medium leading-5 text-ink transition-colors hover:border-ink;
+    }
+
+    .chip-on {
+        @apply border-ink bg-ink text-white;
+    }
+
+    /* product photos have a white background: this blends it into the tile */
+    .photo {
+        @apply h-full w-full object-contain mix-blend-multiply;
+    }
+
+    .rail {
+        @apply flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth;
+        scrollbar-width: none;
+    }
+
+    .rail::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* soft fade that draws the eye to Flash sale */
+    .flash-fade {
+        background-image: linear-gradient(100deg, #ff8a00, #e33a0c 38%, #d3125a);
+        @apply text-white;
+        animation: flash-fade 4.5s ease-in-out infinite;
+    }
+
+    .flash-fade:hover {
+        animation: none;
+    }
+
+    .shop :is(a, button, input, select, summary):focus-visible {
+        outline: 3px solid #e3121b;
+        outline-offset: 2px;
+    }
+
+    .shop .on-dark :is(a, button, input, summary):focus-visible,
+    .shop .on-dark:is(a, button):focus-visible {
+        outline-color: #fff;
+    }
+}
+
+@keyframes flash-fade {
+    50% {
+        opacity: 0.72;
+        box-shadow: 0 0 0 5px rgba(255, 106, 0, 0.35);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flash-fade {
+        animation: none;
+    }
+
+    .rail {
+        scroll-behavior: auto;
+    }
+}

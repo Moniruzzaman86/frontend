@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useAuthContext } from "../../../context/AuthContext";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { retrieveDistricts, retrieveDivisions } from "../../../assets/lib/bdAreas";
 import { useQuery } from "@tanstack/react-query";
 import axo from "../../../assets/axios/Axios";
 import { API_URL, IMAGE_URL } from "../../../assets/api/Api";
@@ -14,17 +15,6 @@ import Modal from "react-modal";
 import Field from "../../../components/field/Field";
 import { toast } from "react-toastify";
 
-const retrieveDivisions = async () => {
-  const response = await axo.get("https://bdapi.editboxpro.com/api/divisions");
-  return response.data;
-};
-
-const retrieveDistricts = async (divisionName) => {
-  const response = await axo.get(
-    `https://bdapi.editboxpro.com/api/districts/${divisionName}`
-  );
-  return response.data;
-};
 
 export default function ManageAddress() {
   const [onSearch, setOnSearch] = useState("");
@@ -94,7 +84,7 @@ export default function ManageAddress() {
     handleSubmit,
     setValue,
     formState: { errors },
-  } = useForm();
+  } = useForm({ values: { ...formValue, state: selectedDivisionValue, city: selectedDistrictsValue } });
 
   const submitForm = async (formData) => {
     try {
