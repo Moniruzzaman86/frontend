@@ -50,6 +50,15 @@
         display: none;
     }
 
+    /* soft fade that draws the eye to Flash sale */
+    .flash-fade {
+        animation: flash-fade 2s ease-in-out infinite;
+    }
+
+    .flash-fade:hover {
+        animation: none;
+    }
+
     .shop :is(a, button, input, select, summary):focus-visible {
         outline: 3px solid #e3121b;
         outline-offset: 2px;
@@ -61,7 +70,18 @@
     }
 }
 
+@keyframes flash-fade {
+    50% {
+        background-color: #fff1c2;
+        box-shadow: 0 0 0 5px rgba(255, 197, 49, 0.28);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
+    .flash-fade {
+        animation: none;
+    }
+
     .rail {
         scroll-behavior: auto;
     }

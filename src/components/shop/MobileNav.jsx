@@ -22,7 +22,7 @@ export default function MobileNav() {
                     <li key={text}>
                         <Link to={to} aria-current={on ? "page" : undefined} className={`relative flex h-[60px] flex-col items-center justify-center gap-1 text-xs font-medium whitespace-nowrap ${on ? "text-signal" : highlight ? "font-semibold text-ink" : "text-slate"}`}>
                             {highlight ? (
-                                <span className="-my-1 flex h-[30px] w-12 items-center justify-center rounded-full bg-amber text-ink">
+                                <span className="flash-fade -my-1 flex h-[30px] w-12 items-center justify-center rounded-full bg-amber text-ink">
                                     <Icon size={18} fill="currentColor" aria-hidden="true" />
                                 </span>
                             ) : (
