@@ -54,7 +54,7 @@
     .flash-fade {
         background-image: linear-gradient(100deg, #ff8a00, #e33a0c 38%, #d3125a);
         @apply text-white;
-        animation: flash-fade 2s ease-in-out infinite;
+        animation: flash-fade 4.5s ease-in-out infinite;
     }
 
     .flash-fade:hover {
