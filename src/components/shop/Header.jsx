@@ -130,7 +130,7 @@ export default function Header() {
                         {categories.slice(0, 8).map((category) => (
                             <li key={category.id} className="relative" onMouseEnter={() => setOpen(category.id)}>
                                 <div className="flex items-center">
-                                    <Link to={`/category?catIds=${category.id}`} className="whitespace-nowrap py-3 pl-2 pr-0.5 text-[13px] xl:pl-3 xl:pr-1 xl:text-sm font-medium leading-5 text-ink hover:text-signal">
+                                    <Link to={`/category?catIds=${category.id}`} className="whitespace-nowrap px-2 py-3 text-[13px] xl:pl-3 xl:pr-1 xl:text-sm font-medium leading-5 text-ink hover:text-signal">
                                         {category.category_name}
                                     </Link>
                                     {category.sub_categories?.length > 0 && (
@@ -139,7 +139,7 @@ export default function Header() {
                                             aria-label={`Show ${category.category_name} types`}
                                             aria-expanded={open === category.id}
                                             onClick={() => setOpen(open === category.id ? null : category.id)}
-                                            className="mr-1 rounded p-1 text-slate"
+                                            className="mr-1 hidden rounded p-1 text-slate xl:block"
                                         >
                                             <ChevronDown size={15} />
                                         </button>
