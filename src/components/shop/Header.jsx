@@ -1,4 +1,4 @@
-import { ChevronDown, Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { ChevronDown, Heart, Menu, Search, ShoppingBag, User, X, Zap } from "lucide-react";
 import { useContext, useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useAuthContext } from "../../context/AuthContext";
@@ -7,10 +7,17 @@ import { AllCategorie } from "../../context/CategoriesContext";
 import { photo } from "./shop";
 
 const LINKS = [
-    { to: "/category?show=flash-sale", text: "Flash sale" },
     { to: "/category?show=pre-order", text: "Pre-order" },
     { to: "/track-order", text: "Track order" },
 ];
+
+function FlashSaleLink({ className = "" }) {
+    return (
+        <Link to="/category?show=flash-sale" className={`items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-amber px-4 font-semibold text-ink transition-colors hover:bg-white ${className}`}>
+            <Zap size={17} fill="currentColor" aria-hidden="true" /> Flash sale
+        </Link>
+    );
+}
 
 export function Brand({ large = false }) {
     return (
@@ -91,9 +98,10 @@ export default function Header() {
                         <Brand />
                     </Link>
                     <SearchBox className="order-last w-full lg:order-none lg:w-auto lg:flex-1" />
-                    <nav aria-label="Shortcuts" className="hidden items-center gap-6 font-medium text-white xl:flex">
+                    <nav aria-label="Shortcuts" className="hidden items-center gap-6 font-medium text-white lg:flex">
+                        <FlashSaleLink className="flex h-11" />
                         {LINKS.map((link) => (
-                            <Link key={link.to} to={link.to} className="hover:text-white/70">
+                            <Link key={link.to} to={link.to} className="hidden hover:text-white/70 xl:block">
                                 {link.text}
                             </Link>
                         ))}
@@ -122,7 +130,7 @@ export default function Header() {
                         {categories.slice(0, 8).map((category) => (
                             <li key={category.id} className="relative" onMouseEnter={() => setOpen(category.id)}>
                                 <div className="flex items-center">
-                                    <Link to={`/category?catIds=${category.id}`} className="py-3 pl-3 pr-1 text-sm font-medium leading-5 text-ink hover:text-signal">
+                                    <Link to={`/category?catIds=${category.id}`} className="whitespace-nowrap py-3 pl-2 pr-0.5 text-[13px] xl:pl-3 xl:pr-1 xl:text-sm font-medium leading-5 text-ink hover:text-signal">
                                         {category.category_name}
                                     </Link>
                                     {category.sub_categories?.length > 0 && (
@@ -164,6 +172,7 @@ export default function Header() {
                                 <X size={24} />
                             </button>
                         </div>
+                        <FlashSaleLink className="mb-2 flex h-12 shrink-0 text-lg" />
                         <ul>
                             {categories.map((category) => (
                                 <li key={category.id}>
