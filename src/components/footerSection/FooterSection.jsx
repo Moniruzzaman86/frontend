@@ -155,7 +155,12 @@ export default function FooterSection() {
                     <Column title="About and policies" links={POLICIES} />
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-5 border-y border-white/15 py-6">
+                <div className="grid gap-10 border-t border-white/15 py-12 lg:grid-cols-2 lg:gap-16">
+                    <LinkLine title="Product types" links={types} />
+                    <LinkLine title="Brands" links={makers} />
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-5 border-t border-white/15 pb-10 pt-6">
                     <p className="text-white/60">
                         © {new Date().getFullYear()} Clickmart
                         {import.meta.env.VITE_DEMO === "true" && ". This is a portfolio demo, so orders are not delivered."}
@@ -171,11 +176,12 @@ export default function FooterSection() {
                             ))}
                         </ul>
                     )}
-                </div>
-
-                <div className="grid gap-10 py-12 lg:grid-cols-2 lg:gap-16">
-                    <LinkLine title="Product types" links={types} />
-                    <LinkLine title="Brands" links={makers} />
+                    <p className="ml-auto text-white/60">
+                        Developed by{" "}
+                        <a href="https://trustwebzone.com" target="_blank" rel="noopener" className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+                            Moniruzzaman
+                        </a>
+                    </p>
                 </div>
             </div>
             <p aria-hidden="true" className="display -mb-[0.26em] select-none whitespace-nowrap text-center text-[20.5vw] leading-[0.8] text-white/[0.07]">
