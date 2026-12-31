@@ -5,18 +5,9 @@ import * as yup from "yup";
 import { API_URL } from "../../assets/api/Api";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import axo from "../../assets/axios/Axios";
+import { retrieveDistricts, retrieveDivisions } from "../../assets/lib/bdAreas";
 import { useQuery } from "@tanstack/react-query";
 
-const retrieveDivisions = async () => {
-    const response = await axo.get("https://bdapi.editboxpro.com/api/divisions");
-    return response.data;
-}
-
-const retrieveDistricts = async (divisionName) => {
-    const response = await axo.get(`https://bdapi.editboxpro.com/api/districts/${divisionName}`);
-    return response.data;
-}
 
 
 const schema = yup.object().shape({
@@ -139,13 +130,13 @@ export default function RetailerRequest() {
 
                         <div>
                             <label className="block mb-1 font-medium">Personal Phone No *</label>
-                            <input {...register("personalPhone")} className="w-full border border-gray-300 rounded-lg p-2" placeholder="Ex: 01925460460" />
+                            <input {...register("personalPhone")} className="w-full border border-gray-300 rounded-lg p-2" placeholder="Ex: 01XXXXXXXXX" />
                             {errors.personalPhone && <span className="text-red-500 text-sm">{errors.personalPhone.message}</span>}
                         </div>
 
                         <div>
                             <label className="block mb-1 font-medium">Manager Phone No</label>
-                            <input {...register("managerPhone")} className="w-full border border-gray-300 rounded-lg p-2" placeholder="Ex: 01925460460" />
+                            <input {...register("managerPhone")} className="w-full border border-gray-300 rounded-lg p-2" placeholder="Ex: 01XXXXXXXXX" />
                         </div>
 
                         <div>
@@ -236,7 +227,7 @@ export default function RetailerRequest() {
 
                             <div className="col-span-4">
                                 <label className="block mb-1 font-medium">Phone No *</label>
-                                <input {...register("deliveryPhone")} className="w-full border border-gray-300 rounded-lg p-2" placeholder="Ex:01925460460" />
+                                <input {...register("deliveryPhone")} className="w-full border border-gray-300 rounded-lg p-2" placeholder="Ex: 01XXXXXXXXX" />
                                 {errors.deliveryPhone && <span className="text-red-500 text-sm">{errors.deliveryPhone.message}</span>}
                             </div>
                         </div>

@@ -2,26 +2,17 @@ import React, { useEffect, useState } from "react";
 import Field from "../field/Field";
 import { useForm } from "react-hook-form";
 import axo from './../../assets/axios/Axios';
+import { retrieveDistricts, retrieveDivisions } from "../../assets/lib/bdAreas";
 import { useQuery } from "@tanstack/react-query";
 import { IoCheckmarkCircleOutline } from "react-icons/io5";
 import { API_URL } from "../../assets/api/Api";
 import { useAuthContext } from "../../context/AuthContext";
 
-const retrieveDivisions = async () => {
-    const response = await axo.get("https://bdapi.editboxpro.com/api/divisions");
-    return response.data;
-}
-
-const retrieveDistricts = async (divisionName) => {
-    const response = await axo.get(`https://bdapi.editboxpro.com/api/districts/${divisionName}`);
-    return response.data;
-}
 
 
 
 export default function CheckOutAddress({ setAddressesStep, setStep, OnAddNewAddress }) {
     const [selectedDivisionValue, setSelectedDivisionValue] = useState("");
-    const [selectedDistrictsValue, setSelectedDistrictsValue] = useState("");
     const [formValueProcess, setFormValueProcess] = useState(false);
     const [formValue, setFormValue] = useState({
         name: "",
@@ -53,6 +44,7 @@ export default function CheckOutAddress({ setAddressesStep, setStep, OnAddNewAdd
     const {
         register,
         handleSubmit,
+        setValue,
         formState: { errors },
     } = useForm();
 
@@ -89,7 +81,7 @@ export default function CheckOutAddress({ setAddressesStep, setStep, OnAddNewAdd
 
     const handleDivisionChange = (e) => {
         setSelectedDivisionValue(e.target.value);
-        setSelectedDistrictsValue("");
+        setValue("city", "");
     };
 
     const handleFormEdit = () => {
@@ -152,9 +144,7 @@ export default function CheckOutAddress({ setAddressesStep, setStep, OnAddNewAdd
                         <Field label={"State"} error={errors.state}>
                             <select
                                 className="text-black/80 text-sm font-medium flex flex-col flex-wrap w-full py-2 px-0.5 border border-gray-300 outline-none mt-2"
-                                {...register('state', { required: "State is Required" })}
-                                value={selectedDivisionValue}
-                                onChange={handleDivisionChange}
+                                {...register('state', { required: "State is Required", onChange: handleDivisionChange })}
                             >
                                 <option value="">Select a state</option>
                                 {divisions?.map((division) => (
@@ -170,8 +160,6 @@ export default function CheckOutAddress({ setAddressesStep, setStep, OnAddNewAdd
                             <select
                                 className="text-black/80 text-sm font-medium flex flex-col flex-wrap w-full py-2 px-0.5 border border-gray-300 outline-none mt-2"
                                 {...register('city', { required: "City/Town is Required" })}
-                                value={selectedDistrictsValue}
-                                onChange={(e) => setSelectedDistrictsValue(e.target.value)}
                             >
                                 <option value="">Select Area</option>
                                 {districts?.map((district) => (

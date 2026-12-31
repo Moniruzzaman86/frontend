@@ -110,8 +110,8 @@ export default function FooterSection() {
     const brands = useContext(AllBrand);
     const settings = useContext(AllSettings);
 
-    const phone = settings?.contact_no || "01945-573322";
-    const email = settings?.email || "business.moniruzzaman86@gmail.com";
+    const phone = settings?.contact_no;
+    const email = settings?.email;
     const socials = [
         ["Facebook", settings?.facebook_link, FaFacebookF],
         ["Instagram", settings?.instagram_link, FaInstagram],
@@ -132,17 +132,21 @@ export default function FooterSection() {
                             <Brand large />
                         </Link>
                         <p className="mt-5 max-w-sm text-lg leading-snug text-white/70">{settings?.about_site || "Phones, watches and everyday gadgets, delivered across Bangladesh."}</p>
-                        <ul className="mt-8 grid gap-4 text-base min-[560px]:text-lg">
-                            <li>
-                                <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="flex items-center gap-3 font-semibold hover:text-white/75">
-                                    <Phone size={19} className="text-signal" aria-hidden="true" /> {phone}
-                                </a>
-                            </li>
-                            <li>
-                                <a href={`mailto:${email}`} className="flex items-center gap-3 font-semibold hover:text-white/75">
-                                    <Mail size={19} className="shrink-0 text-signal" aria-hidden="true" /> <span className="min-w-0 break-words">{email}</span>
-                                </a>
-                            </li>
+                        <ul className="mt-8 grid gap-4 text-base empty:hidden min-[560px]:text-lg">
+                            {phone && (
+                                <li>
+                                    <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="flex items-center gap-3 font-semibold hover:text-white/75">
+                                        <Phone size={19} className="text-signal" aria-hidden="true" /> {phone}
+                                    </a>
+                                </li>
+                            )}
+                            {email && (
+                                <li>
+                                    <a href={`mailto:${email}`} className="flex items-center gap-3 font-semibold hover:text-white/75">
+                                        <Mail size={19} className="shrink-0 text-signal" aria-hidden="true" /> <span className="min-w-0 break-words">{email}</span>
+                                    </a>
+                                </li>
+                            )}
                             {settings?.address && (
                                 <li className="flex items-center gap-3 font-semibold">
                                     <MapPin size={19} className="shrink-0 text-signal" aria-hidden="true" /> {settings.address}
@@ -177,10 +181,7 @@ export default function FooterSection() {
                         </ul>
                     )}
                     <p className="ml-auto text-white/60">
-                        Developed by{" "}
-                        <a href="https://trustwebzone.com" target="_blank" rel="noopener" className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
-                            Moniruzzaman
-                        </a>
+                        Developed by <span className="font-semibold text-white">Moniruzzaman</span>
                     </p>
                 </div>
             </div>
