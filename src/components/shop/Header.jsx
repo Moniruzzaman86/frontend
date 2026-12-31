@@ -13,7 +13,7 @@ const LINKS = [
 
 function FlashSaleLink({ className = "" }) {
     return (
-        <Link to="/category?show=flash-sale" className={`flash-fade items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-amber px-4 font-semibold text-ink transition-colors hover:bg-white ${className}`}>
+        <Link to="/category?show=flash-sale" className={`flash-fade items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 font-semibold ${className}`}>
             <Zap size={17} fill="currentColor" aria-hidden="true" /> Flash sale
         </Link>
     );

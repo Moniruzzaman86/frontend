@@ -20,9 +20,9 @@ export default function MobileNav() {
             <ul className="grid grid-cols-5">
                 {items.map(({ to, text, Icon, on, count, highlight }) => (
                     <li key={text}>
-                        <Link to={to} aria-current={on ? "page" : undefined} className={`relative flex h-[60px] flex-col items-center justify-center gap-1 text-xs font-medium whitespace-nowrap ${on ? "text-signal" : highlight ? "font-semibold text-ink" : "text-slate"}`}>
+                        <Link to={to} aria-current={on ? "page" : undefined} className={`relative flex h-[60px] flex-col items-center justify-center gap-1 text-xs font-medium whitespace-nowrap ${on ? "text-signal" : highlight ? "font-semibold text-signal" : "text-slate"}`}>
                             {highlight ? (
-                                <span className="flash-fade -my-1 flex h-[30px] w-12 items-center justify-center rounded-full bg-amber text-ink">
+                                <span className="flash-fade -my-1 flex h-[30px] w-12 items-center justify-center rounded-full">
                                     <Icon size={18} fill="currentColor" aria-hidden="true" />
                                 </span>
                             ) : (

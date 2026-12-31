@@ -18,7 +18,6 @@ export default {
             colors: {
                 danger: 'red',
                 ink: '#0b0b0d',
-                amber: { DEFAULT: '#ffc531' },
                 navy: '#0c1a36',
                 slate: { DEFAULT: '#62636b' },
                 mist: '#f4f4f6',
