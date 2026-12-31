@@ -122,7 +122,7 @@ export default function FooterSection() {
     const makers = (brands || []).map((brand) => [brand.brand_name, `/category?brandIds=${brand.id}`]);
 
     return (
-        <footer className="on-dark relative mt-20 overflow-hidden rounded-t-[32px] bg-ink pb-[76px] text-base text-white lg:mt-28 lg:rounded-t-[48px] lg:pb-0">
+        <footer className="on-dark relative mt-20 overflow-hidden rounded-t-[32px] bg-navy pb-[76px] text-base text-white lg:mt-28 lg:rounded-t-[48px] lg:pb-0">
             <div className="wrap relative z-10 pt-6 lg:pt-8">
                 <Newsletter />
 
@@ -162,7 +162,7 @@ export default function FooterSection() {
                         <ul className="flex gap-3">
                             {socials.map(([name, link, Icon]) => (
                                 <li key={name}>
-                                    <a href={link} aria-label={name} target="_blank" rel="noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full border border-white/35 transition-colors hover:bg-white hover:text-ink">
+                                    <a href={link} aria-label={name} target="_blank" rel="noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full border border-white/35 transition-colors hover:bg-white hover:text-navy">
                                         <Icon size={18} />
                                     </a>
                                 </li>

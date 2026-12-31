@@ -75,14 +75,14 @@ export default function Header() {
     }, [drawer]);
 
     const account = user?.user_name ? "/account/user-information" : "/user/login";
-    const round = "relative flex h-11 w-11 items-center justify-center rounded-full border border-white/35 text-white transition-colors hover:bg-white hover:text-ink";
+    const round = "relative flex h-11 w-11 items-center justify-center rounded-full border border-white/35 text-white transition-colors hover:bg-white hover:text-navy";
 
     return (
         <>
-            <div className="on-dark bg-ink pb-1 pt-1.5 text-center text-sm text-white/80">
+            <div className="on-dark bg-navy pb-1 pt-1.5 text-center text-sm text-white/80">
                 <p className="wrap">Cash on delivery. ৳60 inside Dhaka, ৳120 everywhere else.</p>
             </div>
-            <header className="on-dark sticky top-0 z-50 rounded-b-[24px] bg-ink pb-3 lg:rounded-b-[32px] lg:pb-4">
+            <header className="on-dark sticky top-0 z-50 rounded-b-[24px] bg-navy pb-3 lg:rounded-b-[32px] lg:pb-4">
                 <div className="wrap flex flex-wrap items-center gap-x-6 gap-y-3 pt-3">
                     <button type="button" aria-label="Open menu" aria-expanded={drawer} onClick={() => setDrawer(true)} className="-mr-2 text-white lg:hidden">
                         <Menu size={26} />
