@@ -7,15 +7,13 @@
         @apply mx-auto w-full max-w-[1376px] px-4 lg:px-6;
     }
 
-    /* Anek is set wide for headings, normal width for everything else */
     .display {
-        font-stretch: 116%;
-        letter-spacing: -0.015em;
-        @apply font-bold leading-[1.05];
+        letter-spacing: -0.02em;
+        @apply font-semibold leading-[1.12];
     }
 
     .btn {
-        @apply inline-flex items-center justify-center gap-2 rounded-full px-6 pb-2.5 pt-3 text-base font-semibold leading-6 transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+        @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 min-[560px]:px-6 py-[11px] text-base font-semibold leading-6 transition-colors disabled:cursor-not-allowed disabled:opacity-50;
     }
 
     .btn-red {
@@ -31,7 +29,7 @@
     }
 
     .chip {
-        @apply shrink-0 rounded-full border border-line bg-white px-4 pb-1.5 pt-2 text-[15px] font-medium leading-5 text-ink transition-colors hover:border-ink;
+        @apply shrink-0 rounded-full border border-line bg-white px-4 py-[7px] text-sm font-medium leading-5 text-ink transition-colors hover:border-ink;
     }
 
     .chip-on {

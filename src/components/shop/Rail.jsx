@@ -12,8 +12,8 @@ export default function Rail({ title, aside, dark = false, children }) {
         <>
             <div className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <h2 className="display text-3xl md:text-[40px]">{title}</h2>
-                {aside}
-                <div className="ml-auto flex gap-2">
+                {aside && <div className="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-4 md:max-w-[calc(100%-120px)]">{aside}</div>}
+                <div className="ml-auto flex shrink-0 gap-2">
                     <button type="button" aria-label="Scroll back" className={arrow} onClick={() => move(-1)}>
                         <ChevronLeft size={20} />
                     </button>

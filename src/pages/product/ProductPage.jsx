@@ -41,7 +41,7 @@ function Quantity({ value, onChange, max }) {
             <button type="button" aria-label="One fewer" disabled={value <= 1} onClick={() => onChange(value - 1)} className={step}>
                 <Minus size={16} />
             </button>
-            <span aria-live="polite" className="w-12 pt-1 text-center text-lg font-semibold tabular-nums">
+            <span aria-live="polite" className="w-12 text-center text-lg font-semibold tabular-nums">
                 {value}
             </span>
             <button type="button" aria-label="One more" disabled={value >= max} onClick={() => onChange(value + 1)} className={step}>
@@ -402,7 +402,7 @@ function Product({ product, related, reload }) {
                     )}
 
                     <div className="mt-6 flex items-center gap-4">
-                        <span className="pt-1 text-[17px] font-semibold">Quantity</span>
+                        <span className="text-[17px] font-semibold">Quantity</span>
                         <Quantity value={count} onChange={setCount} max={Math.max(1, stock)} />
                     </div>
                     <div ref={buttons} className="mt-5 grid grid-cols-2 gap-3">
@@ -416,24 +416,24 @@ function Product({ product, related, reload }) {
 
                     <ul className="mt-4 grid gap-3 min-[560px]:grid-cols-2">
                         <li className="flex items-center justify-between gap-3 rounded-[20px] bg-[#fdeced] p-4 min-[560px]:col-span-2 md:px-5">
-                            <span className="pt-1 leading-snug">
+                            <span className="leading-snug">
                                 <b className="font-semibold">EMI available</b>
                                 <span className="block text-[15px] text-ink/70">Split the price over up to 12 months</span>
                             </span>
-                            <button type="button" onClick={() => setDialog("emi")} className="shrink-0 pt-1 font-semibold underline underline-offset-4">
+                            <button type="button" onClick={() => setDialog("emi")} className="shrink-0 font-semibold underline underline-offset-4">
                                 View plans
                             </button>
                         </li>
                         <li className={`${card} flex items-center gap-4`}>
                             <Truck size={26} strokeWidth={1.6} className="shrink-0 text-signal" aria-hidden="true" />
-                            <span className="pt-1 leading-snug">
+                            <span className="leading-snug">
                                 <b className="font-semibold">Cash on delivery</b>
                                 <span className="block text-[15px] text-slate">৳60 in Dhaka, ৳120 outside</span>
                             </span>
                         </li>
                         <li className={`${card} flex items-center gap-4`}>
                             <ShieldCheck size={26} strokeWidth={1.6} className="shrink-0 text-signal" aria-hidden="true" />
-                            <span className="pt-1 leading-snug">
+                            <span className="leading-snug">
                                 <b className="font-semibold">Warranty</b>
                                 <span className="block text-[15px] text-slate">{warranty || "Not included with this product"}</span>
                             </span>
@@ -485,7 +485,7 @@ function Product({ product, related, reload }) {
                                 <div className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] bg-mist p-5 md:p-6">
                                     {reviews.length ? (
                                         <p className="flex items-center gap-4">
-                                            <b className="display pt-1 text-4xl">{rating.toFixed(1)}</b>
+                                            <b className="display text-4xl">{rating.toFixed(1)}</b>
                                             <span className="text-base leading-snug">
                                                 <Stars value={rating} />
                                                 From {reviews.length === 1 ? "1 review" : `${reviews.length} reviews`}
@@ -555,7 +555,7 @@ function Product({ product, related, reload }) {
                         <span className="hidden h-14 w-14 shrink-0 rounded-xl bg-mist p-1 lg:block">
                             <img src={photo(image)} alt="" className="photo" />
                         </span>
-                        <p className="mr-auto min-w-0 pt-1 leading-tight">
+                        <p className="mr-auto min-w-0 leading-tight">
                             <span className="hidden truncate font-medium lg:block">{[product.product_name, ...Object.values(picked)].join(", ")}</span>
                             <b className="text-xl font-bold tabular-nums lg:text-2xl">{taka(price)}</b>
                         </p>

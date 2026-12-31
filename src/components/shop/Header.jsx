@@ -40,8 +40,8 @@ function SearchBox({ className = "" }) {
                 value={text}
                 onChange={(event) => setText(event.target.value)}
                 aria-label="Search products"
-                placeholder="Search phones, watches, speakers"
-                className="h-12 w-full rounded-full bg-white pl-5 pr-20 pt-1 text-base text-ink placeholder:text-slate"
+                placeholder="Search products"
+                className="h-12 w-full rounded-full bg-white pl-5 pr-20 text-base text-ink placeholder:text-slate"
             />
             <button type="submit" aria-label="Search" className="absolute right-1 top-1 flex h-10 w-14 items-center justify-center rounded-full bg-signal text-white transition-colors hover:bg-[#bb0b13]">
                 <Search size={20} />
@@ -79,7 +79,7 @@ export default function Header() {
 
     return (
         <>
-            <div className="on-dark bg-navy pb-1 pt-1.5 text-center text-sm text-white/80">
+            <div className="on-dark bg-navy px-2 py-1.5 text-center text-xs min-[560px]:text-sm text-white/80">
                 <p className="wrap">Cash on delivery. ৳60 inside Dhaka, ৳120 everywhere else.</p>
             </div>
             <header className="on-dark sticky top-0 z-50 rounded-b-[24px] bg-navy pb-3 lg:rounded-b-[32px] lg:pb-4">
@@ -93,7 +93,7 @@ export default function Header() {
                     <SearchBox className="order-last w-full lg:order-none lg:w-auto lg:flex-1" />
                     <nav aria-label="Shortcuts" className="hidden items-center gap-6 font-medium text-white xl:flex">
                         {LINKS.map((link) => (
-                            <Link key={link.to} to={link.to} className="pt-1 hover:text-white/70">
+                            <Link key={link.to} to={link.to} className="hover:text-white/70">
                                 {link.text}
                             </Link>
                         ))}
@@ -122,7 +122,7 @@ export default function Header() {
                         {categories.slice(0, 8).map((category) => (
                             <li key={category.id} className="relative" onMouseEnter={() => setOpen(category.id)}>
                                 <div className="flex items-center">
-                                    <Link to={`/category?catIds=${category.id}`} className="py-3 pl-3 pr-1 pt-3.5 text-[15px] font-medium leading-5 text-ink hover:text-signal">
+                                    <Link to={`/category?catIds=${category.id}`} className="py-3 pl-3 pr-1 text-sm font-medium leading-5 text-ink hover:text-signal">
                                         {category.category_name}
                                     </Link>
                                     {category.sub_categories?.length > 0 && (
@@ -141,7 +141,7 @@ export default function Header() {
                                     <ul className="absolute left-0 top-full z-50 min-w-[210px] rounded-[14px] bg-white p-2 text-ink shadow-[0_18px_50px_rgba(11,11,13,0.22)]">
                                         {category.sub_categories.map((sub) => (
                                             <li key={sub.id}>
-                                                <Link to={`/category?subcatIds=${sub.id}`} className="block rounded-lg px-3 pb-1.5 pt-2.5 text-[15px] hover:bg-mist hover:text-signal">
+                                                <Link to={`/category?subcatIds=${sub.id}`} className="block rounded-lg px-3 py-2 text-[15px] hover:bg-mist hover:text-signal">
                                                     {sub.subcategory_name}
                                                 </Link>
                                             </li>

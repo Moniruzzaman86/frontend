@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@fontsource-variable/anek-bangla": "^6.0.0",
+    "@fontsource-variable/inter": "^6.0.2",
     "@gabrielyotoo/react-use-timer": "^2.3.0",
     "@hookform/resolvers": "^3.5.0",
     "@tanstack/react-query": "^5.36.0",

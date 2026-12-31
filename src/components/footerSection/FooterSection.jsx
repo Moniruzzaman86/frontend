@@ -91,7 +91,7 @@ function Newsletter() {
                         onChange={(event) => setEmail(event.target.value)}
                         aria-label="Email address"
                         placeholder="you@example.com"
-                        className="h-[52px] w-full min-w-0 rounded-full min-[560px]:w-auto min-[560px]:flex-1 bg-white px-6 pt-1 text-ink placeholder:text-slate"
+                        className="h-[52px] w-full min-w-0 rounded-full min-[560px]:w-auto min-[560px]:flex-1 bg-white px-6 text-ink placeholder:text-slate"
                     />
                     <button type="submit" disabled={state.busy} className="btn h-[52px] bg-signal px-8 text-white hover:bg-[#ff2d36]">
                         {state.busy ? "Subscribing" : "Subscribe"}
@@ -110,8 +110,8 @@ export default function FooterSection() {
     const brands = useContext(AllBrand);
     const settings = useContext(AllSettings);
 
-    const phone = settings?.contact_no || "+88 01934-123456";
-    const email = settings?.email || "care@clickmart.com";
+    const phone = settings?.contact_no || "01945-573322";
+    const email = settings?.email || "business.moniruzzaman86@gmail.com";
     const socials = [
         ["Facebook", settings?.facebook_link, FaFacebookF],
         ["Instagram", settings?.instagram_link, FaInstagram],
@@ -132,7 +132,7 @@ export default function FooterSection() {
                             <Brand large />
                         </Link>
                         <p className="mt-5 max-w-sm text-lg leading-snug text-white/70">{settings?.about_site || "Phones, watches and everyday gadgets, delivered across Bangladesh."}</p>
-                        <ul className="mt-8 grid gap-4 text-lg">
+                        <ul className="mt-8 grid gap-4 text-base min-[560px]:text-lg">
                             <li>
                                 <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="flex items-center gap-3 font-semibold hover:text-white/75">
                                     <Phone size={19} className="text-signal" aria-hidden="true" /> {phone}
@@ -140,12 +140,14 @@ export default function FooterSection() {
                             </li>
                             <li>
                                 <a href={`mailto:${email}`} className="flex items-center gap-3 font-semibold hover:text-white/75">
-                                    <Mail size={19} className="text-signal" aria-hidden="true" /> {email}
+                                    <Mail size={19} className="shrink-0 text-signal" aria-hidden="true" /> <span className="min-w-0 break-words">{email}</span>
                                 </a>
                             </li>
-                            <li className="flex items-center gap-3 font-semibold">
-                                <MapPin size={19} className="text-signal" aria-hidden="true" /> {settings?.address || "Dhaka, Bangladesh"}
-                            </li>
+                            {settings?.address && (
+                                <li className="flex items-center gap-3 font-semibold">
+                                    <MapPin size={19} className="shrink-0 text-signal" aria-hidden="true" /> {settings.address}
+                                </li>
+                            )}
                         </ul>
                     </div>
                     <Column title="Shop" links={(categories || []).slice(0, 8).map((category) => [category.category_name, `/category?catIds=${category.id}`])} />
@@ -176,7 +178,7 @@ export default function FooterSection() {
                     <LinkLine title="Brands" links={makers} />
                 </div>
             </div>
-            <p aria-hidden="true" className="display -mb-[0.26em] select-none whitespace-nowrap text-center text-[19vw] leading-[0.8] text-white/[0.07]">
+            <p aria-hidden="true" className="display -mb-[0.26em] select-none whitespace-nowrap text-center text-[20.5vw] leading-[0.8] text-white/[0.07]">
                 Clickmart
             </p>
         </footer>

@@ -12,8 +12,8 @@ export default {
         },
         extend: {
             fontFamily: {
-                inter: ['Inter', 'sans-serif'],
-                sans: ['"Anek Bangla Variable"', 'Inter', 'sans-serif'],
+                inter: ['"Inter Variable"', '"Anek Bangla Variable"', 'sans-serif'],
+                sans: ['"Inter Variable"', '"Anek Bangla Variable"', 'sans-serif'],
             },
             colors: {
                 danger: 'red',

@@ -23,8 +23,8 @@ export default function ProductCard({ product }) {
                     <img src={photo(product.product_image)} alt="" loading="lazy" className="photo" />
                 </Link>
                 <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-2 text-[13px] font-semibold leading-4">
-                    {saved > 0 ? <span className="rounded-full bg-signal px-2.5 pb-1 pt-1.5 text-white">{taka(saved)} off</span> : <span />}
-                    {label && <span className="hidden rounded-full bg-ink px-2.5 pb-1 pt-1.5 text-white min-[560px]:block">{label}</span>}
+                    {saved > 0 ? <span className="rounded-full bg-signal px-2.5 py-1 text-white">{taka(saved)} off</span> : <span />}
+                    {label && <span className="hidden rounded-full bg-ink px-2.5 py-1 text-white min-[560px]:block">{label}</span>}
                 </div>
                 <button
                     type="button"

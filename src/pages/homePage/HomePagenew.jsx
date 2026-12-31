@@ -18,7 +18,7 @@ const bannerLink = (banner) => (banner.ref_type === "category" && banner.refer_i
 
 function Tabs({ options, value, onChange, dark = false, label }) {
     return (
-        <div role="group" aria-label={label} className="flex flex-wrap gap-2">
+        <div role="group" aria-label={label} className="flex flex-wrap gap-1.5">
             {options.map(([key, text]) => (
                 <button
                     key={key}
@@ -90,7 +90,7 @@ function Promises() {
                 {PROMISES.map(([Icon, title, text]) => (
                     <li key={title} className="flex items-center gap-3 lg:gap-4">
                         <Icon size={28} strokeWidth={1.6} className="shrink-0 text-signal" aria-hidden="true" />
-                        <span className="pt-1 leading-tight">
+                        <span className="leading-tight">
                             <b className="block font-semibold lg:text-lg lg:leading-tight">{title}</b>
                             <span className="text-sm text-slate lg:text-[15px]">{text}</span>
                         </span>
@@ -143,7 +143,7 @@ function Countdown({ until }) {
     return (
         <div role="timer" aria-label="Sale ends in" className="flex gap-2">
             {parts.map(([value, unit]) => (
-                <span key={unit} className="w-[54px] rounded-xl bg-white pb-1 pt-2 text-center text-ink">
+                <span key={unit} className="w-[54px] rounded-xl bg-white py-1.5 text-center text-ink">
                     <b className="block text-[22px] font-bold tabular-nums leading-none">{String(value).padStart(2, "0")}</b>
                     <span className="text-xs text-slate">{unit}</span>
                 </span>
@@ -213,7 +213,7 @@ function Trending({ products }) {
                         ["value", "Best value"],
                     ]}
                 />
-                <Link to="/category" className="ml-auto hidden items-center gap-2 pt-1 font-semibold hover:text-signal md:flex">
+                <Link to="/category" className="ml-auto hidden items-center gap-2 font-semibold hover:text-signal md:flex">
                     See all products <ArrowRight size={18} aria-hidden="true" />
                 </Link>
             </div>
