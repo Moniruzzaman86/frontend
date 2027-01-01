@@ -7,6 +7,7 @@ import { AllBrand } from "../../context/BrandsContext";
 import { AllCategorie } from "../../context/CategoriesContext";
 import { AllSettings } from "../../context/SettingsContext";
 import { Brand } from "../shop/Header";
+import { InstallButton } from "../shop/InstallApp";
 
 const HELP = [
     ["Track an order", "/track-order"],
@@ -122,7 +123,7 @@ export default function FooterSection() {
     const makers = (brands || []).map((brand) => [brand.brand_name, `/category?brandIds=${brand.id}`]);
 
     return (
-        <footer className="on-dark relative mt-20 overflow-hidden rounded-t-[32px] bg-navy pb-[76px] text-base text-white lg:mt-28 lg:rounded-t-[48px] lg:pb-0">
+        <footer className="on-dark relative mt-20 overflow-hidden rounded-t-[32px] bg-navy pb-[calc(76px+env(safe-area-inset-bottom))] text-base text-white lg:mt-28 lg:rounded-t-[48px] lg:pb-0">
             <div className="wrap relative z-10 pt-6 lg:pt-8">
                 <Newsletter />
 
@@ -132,6 +133,7 @@ export default function FooterSection() {
                             <Brand large />
                         </Link>
                         <p className="mt-5 max-w-sm text-lg leading-snug text-white/70">{settings?.about_site || "Phones, watches and everyday gadgets, delivered across Bangladesh."}</p>
+                        <InstallButton />
                         <ul className="mt-8 grid gap-4 text-base empty:hidden min-[560px]:text-lg">
                             {phone && (
                                 <li>

@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "GadgetHut",
+  "short_name": "GadgetHut",
+  "description": "Phones, watches, speakers and everyday gadgets in Bangladesh.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0c1a36",
+  "theme_color": "#0c1a36",
+  "categories": ["shopping"],
+  "icons": [
+    { "src": "/images/app/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/images/app/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/images/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "/images/app/screen-home.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Home page" },
+    { "src": "/images/app/screen-shop.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "All products" }
+  ],
+  "shortcuts": [
+    { "name": "Flash sale", "url": "/category?show=flash-sale" },
+    { "name": "Cart", "url": "/cart" }
+  ]
+}

@@ -1,6 +1,7 @@
 import { Outlet, ScrollRestoration } from "react-router-dom";
 import FooterSection from "../components/footerSection/FooterSection";
 import Header from "../components/shop/Header";
+import { InstallBar } from "../components/shop/InstallApp";
 import MobileNav from "../components/shop/MobileNav";
 
 export default function Root() {
@@ -12,6 +13,7 @@ export default function Root() {
                 <ScrollRestoration />
             </div>
             <FooterSection />
+            <InstallBar />
             <MobileNav />
         </div>
     );

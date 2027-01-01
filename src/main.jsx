@@ -15,6 +15,7 @@ import SliderProvider from './context/SliderContext'
 import ThemeContextProvider from './context/ThemContext'
 import './index.css'
 import {Routes} from './routes/Routes'
+import {startInstallable} from './assets/lib/installApp'
 import 'react-toastify/dist/ReactToastify.css';
 
 
@@ -25,6 +26,8 @@ import { ToastContainer } from 'react-toastify'
 import SettingsProvider from './context/SettingsContext'
 
 
+
+startInstallable()
 
 const queryClient = new QueryClient()
 
