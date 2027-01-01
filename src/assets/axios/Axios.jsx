@@ -62,6 +62,8 @@ axo.interceptors.response.use(
         return response;
     },
     (error) => {
+        // The sample database resets when the free API restarts, which ends every sign-in
+        if (error.response?.status === 401 && error.config?.headers?.Authorization) window.dispatchEvent(new Event('signed-out'));
         if (error.response) {
             console.error("Response error:", error.response.data);
         } else if (error.request) {

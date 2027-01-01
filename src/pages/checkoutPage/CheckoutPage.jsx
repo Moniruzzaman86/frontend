@@ -19,39 +19,46 @@ export default function CheckoutPage() {
     const [adressesStep, setAddressesStep] = useState(1);
     const [orderSummaryStep, setOrderSummaryStep] = useState(1);
     const { TbCurrencyTaka } = ReactIcons;
-    const { removeItem, updateItemQuantity, calculateTotal, cart, totalItems, clearCart } = useCart();
+    const { removeItem, calculateTotal, cart, totalItems, clearCart } = useCart();
 
     const { user } = useAuthContext();
 
 
     const [selectedAddress, SetselectedAddress] = useState({})
-    const [addresses, Setaddresses] = useState([])
+    const [addresses, Setaddresses] = useState(null)
     const [shippingArea, SetshippingArea] = useState("")
     const [shippingInfos, SetshippingInfos] = useState([])
     const [submitting, Setsubmitting] = useState(false)
 
     useEffect(() => {
 
-        LoadAddress()
-        LoadInfos()
-        
-    }, [])
+        if (user) {
+            LoadAddress()
+            LoadInfos()
+        } else {
+            setStep("login")
+            setLoginStep(1)
+        }
+
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [user?.token])
+
+    const addingAddress = step === "adresses" && (adressesStep === 2 || addresses?.length === 0)
 
     const LoadAddress = async () => {
 
-        console.log("user", user)
         try {
             const response = await axo.get( API_URL + "customer/address/list", {
                 headers: {
                     'Authorization': `Bearer ${user?.token}`
                 }
             });
-            console.log("user", response.data)
-            if(response.data?.length > 0){
-                Setaddresses(response.data);
-                SetselectedAddress(response.data[0])
-            }
+            const list = Array.isArray(response.data) ? response.data : []
+            Setaddresses(list);
+            // The newest address is the one just added
+            SetselectedAddress(list.reduce((newest, item) => (item.id > (newest.id || 0) ? item : newest), {}))
         } catch (error) {
+            Setaddresses([]);
             console.error("Error fetching addresses:", error);
         }
     }
@@ -83,34 +90,32 @@ export default function CheckoutPage() {
 
     const ConfirmOrder = async () => {
 
-        
+        if(!selectedAddress?.id){
+            toast.error("Please add a delivery address first")
+            setAddressesStep(1)
+            setStep("adresses")
+            return
+        }
 
         if(!shippingArea){
             toast.error("Please select shipping area")
-            return null
+            return
         }
 
-        let payload = selectedAddress
-
-        delete payload.id
-
-        console.log(cart)
-
-        payload.products = cart.map(ele => {
-            return {
+        const { name, address, city, state, zip_code, phone } = selectedAddress
+        const payload = {
+            name, address, city, state, zip_code,
+            mobile: phone,
+            email: user?.user_email,
+            country: "Bangladesh",
+            shipping_area: shippingArea,
+            payment_method: "cash",
+            products: cart.map(ele => ({
                 product_id : ele?.id,
                 quantity: ele?.quantity,
                 product_variation_id: ele?.product_variation?.id
-            }
-        })
-
-        payload.shipping_area = shippingArea
-        payload.payment_method = 'cash'
-        payload.country = 'cash'
-        payload.mobile = payload.phone
-        payload.email = user?.user_email
-
-        console.log(payload, user)
+            })),
+        }
 
         Setsubmitting(true)
 
@@ -129,16 +134,22 @@ export default function CheckoutPage() {
             }else{
                 toast.error(res?.data?.message)
             }
-    
-            console.log("res", res)
 
         }catch(error){
-            console.log(error)
-            toast.error("Error confirming order")
+            const errors = error.response?.data?.errors || {}
+            // Something in the cart is no longer sold: take it out and say which
+            const gone = [...new Set(Object.keys(errors).filter(key => key.startsWith("products.")).map(key => Number(key.split(".")[1])))]
+            if(gone.length > 0){
+                toast.error(`No longer available, so removed from your cart: ${gone.map(index => cart[index]?.product_name).join(", ")}`)
+                gone.sort((a, b) => b - a).forEach(index => removeItem(index))
+                setOrderSummaryStep(1)
+                setStep("cartItems")
+            }else if(error.response?.status !== 401){
+                toast.error(Object.values(errors)[0]?.[0] || (error.response ? "The order could not be placed. Please try again." : "The shop's server did not answer. Wait a minute and try again."))
+            }
         }
 
         Setsubmitting(false)
-        
 
     }
 
@@ -163,13 +174,14 @@ export default function CheckoutPage() {
                                         <span className="text-sm font-semibold">DELIVERY ADDRESS</span>
                                     </div>
                                     {step === "adresses" && <>
-                                        {adressesStep === 1 && 
+                                        {!addingAddress &&
 
                                             <div>
                                                 <div className="flex flex-row flex-wrap py-5 px-5 w-full bg-[#F7F7F7]">
 
-                                                    {addresses?.map(ele => 
-                                                        <div 
+                                                    {addresses?.map(ele =>
+                                                        <div
+                                                            key={ele.id}
                                                             style={{borderRadius:10, border:`2px solid ${selectedAddress?.id == ele?.id ? "#ff0000" : "#ddd"}`, padding:15, maxWidth:300, marginRight:10, cursor:'pointer'}} 
                                                             onClick={() => SetselectedAddress(ele)}
                                                         >
@@ -190,6 +202,7 @@ export default function CheckoutPage() {
 
                                                 <button 
                                                     className="px-5 py-2.5 bg-red-500 text-white ml-10 my-5" type="button"
+                                                    disabled={!selectedAddress?.id}
                                                     onClick={() => setStep("cartItems")}
                                                 >Proceed</button>
 
@@ -197,7 +210,7 @@ export default function CheckoutPage() {
                                         }
 
                                     </>}
-                                    {adressesStep === 2 && <div className="flex flex-row flex-wrap py-5 px-5 w-full bg-[#F7F7F7]">
+                                    {addingAddress && <div className="flex flex-row flex-wrap py-5 px-5 w-full bg-[#F7F7F7]">
                                         <CheckOutAddress 
                                             setAddressesStep={setAddressesStep} 
                                             setStep={setStep} 

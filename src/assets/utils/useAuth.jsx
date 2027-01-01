@@ -1,4 +1,5 @@
 import {useEffect, useState} from 'react'
+import {toast} from 'react-toastify'
 import {useLocalStorage} from '../lib/useLocalStorage'
 import {useUser} from './useUser'
 
@@ -25,6 +26,16 @@ export const useAuth = () => {
         removeUser()
         removeItem('user')
     }
+
+    useEffect(() => {
+        const signedOut = () => {
+            if (!getItem('user')) return
+            logout()
+            toast.info('You were signed out because the demo was reset. Sign in again, your cart is saved.')
+        }
+        window.addEventListener('signed-out', signedOut)
+        return () => window.removeEventListener('signed-out', signedOut)
+    })
 
     return {user, login, logout, setUser, loading}
 }
