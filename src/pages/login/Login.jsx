@@ -5,7 +5,7 @@ import ForgetPassword from '../../components/auth/ForgetPassword'
 import LoginForm from '../../components/auth/LoginForm'
 import LoginOtp from '../../components/auth/LoginOpt'
 import LoginPasword from '../../components/auth/LoginPasword'
-import bgimg from '/svg/e-letter.svg'
+import bgimg from '/svg/gadgethut-letter.svg'
 
 export default function Login() {
     const [email, setEmail] = useState()
@@ -15,10 +15,10 @@ export default function Login() {
         <section className='relative top-0 left-0 right-0 w-full py-5'>
             <div className='max-w-screen-2xl container mx-auto px-2.5 lg:px-5 w-full'>
                 <div className='flex flex-col flex-wrap w-full py-10 bg-[#F7F7F7]'>
-                    <div className='flex flex-col flex-wrap mx-auto w-[60%]'>
-                        <div className='grid grid-cols-[40%_60%] w-full'>
+                    <div className='flex flex-col flex-wrap mx-auto w-full px-3 md:w-[85%] md:px-0 lg:w-[60%]'>
+                        <div className='grid md:grid-cols-[40%_60%] w-full'>
                             <div
-                                className='flex flex-col flex-wrap justify-end w-full bg-no-repeat bg-[#FFE0E0]'
+                                className='hidden md:flex flex-col flex-wrap justify-end w-full bg-no-repeat bg-[#FFE0E0]'
                                 style={{backgroundImage: `url(${bgimg})`}}
                             >
                                 <div className='flex flex-col flex-wrap px-5 py-5 w-full text-red-500'>
@@ -29,7 +29,7 @@ export default function Login() {
                                 </div>
                             </div>
 
-                            <div className='flex flex-col flex-wrap w-full px-10 py-10 bg-gray-300'>
+                            <div className='flex flex-col flex-wrap w-full px-5 py-8 md:px-10 md:py-10 bg-gray-300'>
                                 {import.meta.env.VITE_DEMO === 'true' && (
                                     <p className='mb-4 text-sm'>
                                         Portfolio demo: sign in with <b>demo@example.com</b> and <b>demo12345</b>. The first
@@ -53,7 +53,7 @@ export default function Login() {
                                 <div>
                                     <div className='flex flex-col flex-wrap justify-center items-center w-full pb-5 border-b border-red-500'>
                                         <span className='text-base font-normal'>
-                                            New to easy?{' '}
+                                            New to GadgetHut?{' '}
                                             <Link
                                                 className='text-red-500 text-base font-medium hover:underline'
                                                 to={'/user/register'}
@@ -71,7 +71,7 @@ export default function Login() {
                                                 {' '}
                                                 Privacy Policy
                                             </Link>{' '}
-                                            of clickmart.bd
+                                            of GadgetHut
                                         </p>
                                     </div>
                                     <div className='flex flex-row flex-wrap justify-between items-center py-5 w-full'>

@@ -9,7 +9,7 @@ import axo from '../../assets/axios/Axios'
 import OTPFields from '../../components/auth/OTPFields'
 import PhoneNumberField from '../../components/auth/PhoneNumberField'
 import RegisterFields from '../../components/auth/RegisterFields'
-import bgimg from '/svg/e-letter.svg'
+import bgimg from '/svg/gadgethut-letter.svg'
 import { toast } from 'react-toastify'
 
 // Validation Schemas
@@ -122,10 +122,10 @@ export default function RegisterPage() {
         <section className='relative top-0 left-0 right-0 w-full py-5'>
             <div className='max-w-screen-2xl container mx-auto px-2.5 lg:px-5 w-full'>
                 <div className='flex flex-col flex-wrap w-full py-10 bg-[#F7F7F7]'>
-                    <div className='flex flex-col flex-wrap mx-auto w-[60%]'>
-                        <div className='grid grid-cols-[40%_60%] w-full'>
+                    <div className='flex flex-col flex-wrap mx-auto w-full px-3 md:w-[85%] md:px-0 lg:w-[60%]'>
+                        <div className='grid md:grid-cols-[40%_60%] w-full'>
                             <div
-                                className='flex flex-col flex-wrap justify-end w-full bg-no-repeat bg-[#FFE0E0]'
+                                className='hidden md:flex flex-col flex-wrap justify-end w-full bg-no-repeat bg-[#FFE0E0]'
                                 style={{ backgroundImage: `url(${bgimg})` }}
                             >
                                 <div className='flex flex-col flex-wrap px-5 py-5 w-full text-red-500'>
@@ -194,7 +194,7 @@ export default function RegisterPage() {
                                             <Link className='text-red-500 hover:underline' to={'/'}>
                                                 Privacy Policy
                                             </Link>{' '}
-                                            of clickmart.bd
+                                            of GadgetHut
                                         </p>
                                     </div>
 

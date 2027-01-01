@@ -21,9 +21,9 @@ function FlashSaleLink({ className = "" }) {
 
 export function Brand({ large = false }) {
     return (
-        <span className="flex items-center gap-2.5">
-            <img src="/images/logo.png" alt="" className={large ? "h-14 w-auto" : "h-9 w-auto md:h-10"} />
-            <span className={`display text-white ${large ? "text-4xl" : "text-[22px] md:text-2xl"}`}>Clickmart</span>
+        <span className="flex items-center gap-2">
+            <img src="/images/gadgethut-mark.svg" alt="" className={large ? "h-12 w-auto" : "h-8 w-auto md:h-9"} />
+            <span className={`display text-white ${large ? "text-4xl" : "text-[22px] md:text-2xl"}`}>GadgetHut</span>
         </span>
     );
 }
@@ -94,7 +94,7 @@ export default function Header() {
                     <button type="button" aria-label="Open menu" aria-expanded={drawer} onClick={() => setDrawer(true)} className="-mr-2 text-white lg:hidden">
                         <Menu size={26} />
                     </button>
-                    <Link to="/" aria-label="Clickmart home">
+                    <Link to="/" aria-label="GadgetHut home">
                         <Brand />
                     </Link>
                     <SearchBox className="order-last w-full lg:order-none lg:w-auto lg:flex-1" />

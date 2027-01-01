@@ -42,7 +42,7 @@ function Hero({ banners }) {
 
     return (
         <section aria-label="Offers" className="wrap pt-4 lg:pt-6">
-            <h1 className="sr-only">Clickmart: phones, watches and gadgets in Bangladesh</h1>
+            <h1 className="sr-only">GadgetHut: phones, watches and gadgets in Bangladesh</h1>
             <div className="grid gap-4 lg:grid-cols-[2.42fr_1fr] lg:gap-5">
                 <div className="aspect-[1868/948] min-w-0 overflow-hidden rounded-[20px] bg-mist lg:rounded-[28px]">
                     {slides.length > 0 && (

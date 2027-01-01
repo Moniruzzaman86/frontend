@@ -225,10 +225,10 @@ function Product({ product, related, reload }) {
     const warranty = product.warranty?.warranty_duration;
 
     useEffect(() => {
-        document.title = `${product.product_name} | Clickmart`;
+        document.title = `${product.product_name} | GadgetHut`;
         saveRecent(product);
         return () => {
-            document.title = "Clickmart: phones, watches and gadgets";
+            document.title = "GadgetHut: phones, watches and gadgets";
         };
     }, [product]);
 

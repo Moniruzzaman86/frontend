@@ -16,7 +16,7 @@ const HELP = [
     ["Become a retailer", "/retailer-request"],
 ];
 const POLICIES = [
-    ["About Clickmart", "/info/about"],
+    ["About GadgetHut", "/info/about"],
     ["Delivery", "/info/delivery"],
     ["Payment and EMI", "/info/payment"],
     ["Warranty", "/info/warranty"],
@@ -128,7 +128,7 @@ export default function FooterSection() {
 
                 <div className="grid grid-cols-2 gap-x-6 gap-y-12 py-14 lg:grid-cols-[1.7fr_1fr_1fr_1fr] lg:py-20">
                     <div className="col-span-2 lg:col-span-1">
-                        <Link to="/" aria-label="Clickmart home" className="inline-block">
+                        <Link to="/" aria-label="GadgetHut home" className="inline-block">
                             <Brand large />
                         </Link>
                         <p className="mt-5 max-w-sm text-lg leading-snug text-white/70">{settings?.about_site || "Phones, watches and everyday gadgets, delivered across Bangladesh."}</p>
@@ -166,7 +166,7 @@ export default function FooterSection() {
 
                 <div className="flex flex-wrap items-center justify-between gap-5 border-t border-white/15 pb-10 pt-6">
                     <p className="text-white/60">
-                        © {new Date().getFullYear()} Clickmart
+                        © {new Date().getFullYear()} GadgetHut
                         {import.meta.env.VITE_DEMO === "true" && ". This is a portfolio demo, so orders are not delivered."}
                     </p>
                     {socials.length > 0 && (
@@ -185,8 +185,8 @@ export default function FooterSection() {
                     </p>
                 </div>
             </div>
-            <p aria-hidden="true" className="display -mb-[0.26em] select-none whitespace-nowrap text-center text-[20.5vw] leading-[0.8] text-white/[0.07]">
-                Clickmart
+            <p aria-hidden="true" className="display -mb-[0.26em] select-none whitespace-nowrap text-center text-[17.6vw] leading-[0.8] text-white/[0.07]">
+                GadgetHut
             </p>
         </footer>
     );

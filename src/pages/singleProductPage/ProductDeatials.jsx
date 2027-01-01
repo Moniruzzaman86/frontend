@@ -194,7 +194,7 @@ export default function ProductDetails({ productInfo, currentPrice, oldPrice, cu
 
             <div className="flex flex-col flex-wrap gap-y-3 w-full">
                 <li className="text-lg font-bold list-disc">Pre-Book Amount - 10,000tk</li>
-                <li className="text-lg font-bold list-disc">Clickmart 1 Year Warranty Support</li>
+                <li className="text-lg font-bold list-disc">GadgetHut 1 Year Warranty Support</li>
             </div>
 
             <div className="flex flex-row flex-wrap gap-5 w-full">

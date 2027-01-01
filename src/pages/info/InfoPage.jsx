@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 
 const PAGES = {
-    about: ["About Clickmart", ["Clickmart is a phone and gadget shop for Bangladesh, built with React and Laravel.", "This site is a portfolio project. You can browse, fill a cart, sign in and place a test order, but nothing is sold or delivered."]],
+    about: ["About GadgetHut", ["GadgetHut is a phone and gadget shop for Bangladesh, built with React and Laravel.", "This site is a portfolio project. You can browse, fill a cart, sign in and place a test order, but nothing is sold or delivered."]],
     delivery: ["Delivery", ["Delivery costs ৳60 inside Dhaka and ৳120 everywhere else. The charge is added at checkout.", "You can follow an order with its invoice number on the Track order page."]],
     payment: ["Payment and EMI", ["Pay in cash when the parcel arrives.", "Product pages show monthly EMI plans by bank. The plan and any bank charge appear before you decide."]],
     warranty: ["Warranty", ["Each product page lists its own warranty period under Warranty.", "Keep your invoice, because the warranty starts on the date printed on it."]],
