@@ -21,10 +21,13 @@ function FlashSaleLink({ className = "" }) {
 
 export function Brand({ large = false }) {
     return (
-        <span className={`display block whitespace-nowrap text-white ${large ? "text-[44px]" : "text-[26px] md:text-[29px]"}`}>
-            <img src="/images/gadgethut-g.svg" alt="G" className="mr-[0.045em] inline h-[0.92em] w-auto align-baseline" />
-            adgetHut
-        </span>
+        <img
+            src="/images/gadgethut-logo.webp"
+            alt="GadgetHut"
+            width="840"
+            height="217"
+            className={`w-auto ${large ? "h-[76px]" : "h-[46px] md:h-[54px]"}`}
+        />
     );
 }
 

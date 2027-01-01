@@ -5,7 +5,7 @@ import ForgetPassword from '../../components/auth/ForgetPassword'
 import LoginForm from '../../components/auth/LoginForm'
 import LoginOtp from '../../components/auth/LoginOpt'
 import LoginPasword from '../../components/auth/LoginPasword'
-import bgimg from '/svg/gadgethut-letter.svg'
+const bgimg = '/images/gadgethut-watermark.webp'
 
 export default function Login() {
     const [email, setEmail] = useState()

@@ -9,7 +9,7 @@ import axo from '../../assets/axios/Axios'
 import OTPFields from '../../components/auth/OTPFields'
 import PhoneNumberField from '../../components/auth/PhoneNumberField'
 import RegisterFields from '../../components/auth/RegisterFields'
-import bgimg from '/svg/gadgethut-letter.svg'
+const bgimg = '/images/gadgethut-watermark.webp'
 import { toast } from 'react-toastify'
 
 // Validation Schemas
