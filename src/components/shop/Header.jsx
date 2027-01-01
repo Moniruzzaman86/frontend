@@ -21,9 +21,9 @@ function FlashSaleLink({ className = "" }) {
 
 export function Brand({ large = false }) {
     return (
-        <span className="flex items-center gap-2">
-            <img src="/images/gadgethut-mark.svg" alt="" className={large ? "h-12 w-auto" : "h-8 w-auto md:h-9"} />
-            <span className={`display text-white ${large ? "text-4xl" : "text-[22px] md:text-2xl"}`}>GadgetHut</span>
+        <span className={`display block whitespace-nowrap text-white ${large ? "text-[44px]" : "text-[26px] md:text-[29px]"}`}>
+            <img src="/images/gadgethut-g.svg" alt="G" className="mr-[0.045em] inline h-[0.92em] w-auto align-baseline" />
+            adgetHut
         </span>
     );
 }
