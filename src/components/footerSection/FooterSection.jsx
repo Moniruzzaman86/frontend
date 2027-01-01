@@ -77,10 +77,10 @@ function Newsletter() {
     };
 
     return (
-        <div className="grid items-center gap-6 rounded-[28px] bg-garnet p-6 md:p-10 lg:grid-cols-[1fr_minmax(0,520px)] lg:p-12">
+        <div className="grid items-center gap-6 on-light rounded-[28px] bg-skycream text-ink p-6 md:p-10 lg:grid-cols-[1fr_minmax(0,520px)] lg:p-12">
             <div>
-                <h2 className="display text-3xl text-white md:text-[40px]">Hear about the next flash sale</h2>
-                <p className="mt-3 max-w-md text-lg leading-snug text-white/75">One email when prices drop. Nothing in between.</p>
+                <h2 className="display text-3xl md:text-[40px]">Hear about the next flash sale</h2>
+                <p className="mt-3 max-w-md text-lg leading-snug text-slate">One email when prices drop. Nothing in between.</p>
             </div>
             <form onSubmit={submit}>
                 <div className="flex flex-col gap-3 min-[560px]:flex-row">
@@ -97,7 +97,7 @@ function Newsletter() {
                         {state.busy ? "Subscribing" : "Subscribe"}
                     </button>
                 </div>
-                <p role="status" className={`mt-2 min-h-6 pl-6 text-sm ${state.failed ? "text-[#ffc2c5]" : "text-white"}`}>
+                <p role="status" className={`mt-2 min-h-6 pl-6 text-sm ${state.failed ? "text-signal" : "text-ink"}`}>
                     {state.message}
                 </p>
             </form>

@@ -16,7 +16,7 @@ import { AllSliders } from "../../context/SliderContext";
 
 const bannerLink = (banner) => (banner.ref_type === "category" && banner.refer_id ? `/category?catIds=${banner.refer_id}` : "/category");
 
-function Tabs({ options, value, onChange, dark = false, label }) {
+function Tabs({ options, value, onChange, label }) {
     return (
         <div role="group" aria-label={label} className="flex flex-wrap gap-1.5">
             {options.map(([key, text]) => (
@@ -25,7 +25,7 @@ function Tabs({ options, value, onChange, dark = false, label }) {
                     type="button"
                     aria-pressed={value === key}
                     onClick={() => onChange(key)}
-                    className={`chip ${dark ? (value === key ? "border-white" : "border-white/30 bg-transparent text-white hover:border-white") : value === key ? "chip-on" : ""}`}
+                    className={`chip ${value === key ? "chip-on" : ""}`}
                 >
                     {text}
                 </button>
@@ -161,16 +161,14 @@ function FlashSale() {
     const products = useMemo(() => [...data].sort(sort === "popular" ? byPopular : byDiscount), [data, sort]);
     if (!products.length) return null;
     return (
-        <section className="on-dark mt-14 bg-garnet py-12 text-white lg:mt-20 lg:py-16">
+        <section className="mt-14 bg-skycream py-12 lg:mt-20 lg:py-16">
             <div className="wrap">
                 <Rail
-                    dark
                     title="Flash sale"
                     aside={
                         <>
                             <Countdown until={endTime(settings?.flash_sale_date)} />
                             <Tabs
-                                dark
                                 label="Sort the flash sale"
                                 value={sort}
                                 onChange={setSort}

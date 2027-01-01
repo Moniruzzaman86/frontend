@@ -70,6 +70,10 @@
     .shop .on-dark:is(a, button):focus-visible {
         outline-color: #fff;
     }
+
+    .shop .on-dark .on-light :is(a, button, input):focus-visible {
+        outline-color: theme('colors.ink');
+    }
 }
 
 @keyframes flash-fade {

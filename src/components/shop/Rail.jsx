@@ -2,12 +2,11 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef } from "react";
 
 /** A row that scrolls sideways, with a heading and arrow buttons. */
-export default function Rail({ title, aside, dark = false, children }) {
+export default function Rail({ title, aside, children }) {
     const rail = useRef(null);
     const move = (direction) => rail.current?.scrollBy({ left: direction * rail.current.clientWidth * 0.8 });
-    const arrow = `hidden h-11 w-11 items-center justify-center rounded-full border transition-colors md:flex ${
-        dark ? "border-white/40 text-white hover:bg-white hover:text-garnet" : "border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-white"
-    }`;
+    const arrow =
+        "hidden h-11 w-11 items-center justify-center rounded-full border border-ink/20 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white md:flex";
     return (
         <>
             <div className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-4">

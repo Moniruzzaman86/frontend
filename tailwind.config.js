@@ -15,6 +15,9 @@ export default {
                 inter: ['"Inter Variable"', '"Anek Bangla Variable"', 'sans-serif'],
                 sans: ['"Inter Variable"', '"Anek Bangla Variable"', 'sans-serif'],
             },
+            backgroundImage: {
+                skycream: 'linear-gradient(100deg, #dceffa 0%, #eef6fa 50%, #fdf7ea 100%)',
+            },
             colors: {
                 danger: 'red',
                 ink: '#0b0b0d',
@@ -23,7 +26,6 @@ export default {
                 mist: '#f4f4f6',
                 line: '#e4e4e8',
                 signal: '#e3121b',
-                garnet: '#4a070d',
                 stock: '#0b7a3b',
             },
         },
